@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChronoLens | Timezone Forecaster</title>
+    <meta name="description" content="A beautiful and lightweight timezone tracking and forecasting app.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Abstract gradient background blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <ion-icon name="planet-outline"></ion-icon>
+                <span>ChronoLens</span>
+            </div>
+            <p class="subtitle">Global Time Forecaster</p>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <div id="timezone-list" class="timezone-list">
+                <!-- Timezone cards injected via JS -->
+            </div>
+            
+            <div class="add-section">
+                <button id="btn-open-modal" class="btn-glass btn-add">
+                    <ion-icon name="add-circle-outline"></ion-icon>
+                    Add Timezone
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Forecasting Slider Footer -->
+    <footer class="footer-slider glass-panel">
+        <div class="slider-info">
+            <div class="slider-text">
+                <ion-icon name="options-outline"></ion-icon>
+                <span id="forecast-label">Current Time</span>
+            </div>
+            <button id="btn-reset" class="btn-glass small">Reset</button>
+        </div>
+        <div class="slider-container">
+            <input type="range" id="time-slider" min="-24" max="24" value="0" step="0.5" class="time-range">
+            <div class="ticks">
+                <span>-24h</span>
+                <span>-12h</span>
+                <span>Now</span>
+                <span>+12h</span>
+                <span>+24h</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Add Timezone Modal -->
+    <div id="add-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>Browse Timezones</h2>
+                <button id="btn-close-modal" class="btn-icon">
+                    <ion-icon name="close-outline"></ion-icon>
+                </button>
+            </div>
+            <div class="search-container">
+                <ion-icon name="search-outline"></ion-icon>
+                <input type="text" id="tz-search" placeholder="Search cities, countries, or regions..." autocomplete="off">
+            </div>
+            <ul id="tz-results" class="tz-results">
+                <!-- Search results injected via JS -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
